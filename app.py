@@ -2,9 +2,6 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-# ==========================
-# Page Config
-# ==========================
 st.set_page_config(
     page_title="Customer Evolution Prediction",
     page_icon="🛒",
@@ -16,14 +13,9 @@ def load_css():
 
 load_css()
 
-# ==========================
-# Load Pipeline
-# ==========================
 pipeline = joblib.load("Pipeline.pkl")
 
-# ==========================
-# Title
-# ==========================
+
 st.markdown("""
 <h1 class="main-title">
 🛒 Customer Evolution Prediction
@@ -48,9 +40,7 @@ This prediction estimates the customer's **next likely segment** based on
 their purchase history and behaviour. It should support business decisions,
 not replace human judgment.
 """)
-# ==========================
-# Input Section
-# ==========================
+
 with st.expander("📝 Customer Information", expanded=True):
     col1, col2 = st.columns(2)
 
@@ -138,17 +128,11 @@ with st.expander("📝 Customer Information", expanded=True):
 
     st.divider()
 
-    # ==========================
-    # Prediction Button
-    # ==========================
-
-# ==========================
-# Prediction Button
-# ==========================
+   
 
 if st.button("🚀 Predict", use_container_width=True):
 
-    # Create Input DataFrame
+    # Created Input DataFrame
     input_df = pd.DataFrame({
         "Age": [age],
         "Gender": [gender],
@@ -172,10 +156,6 @@ if st.button("🚀 Predict", use_container_width=True):
 
     st.divider()
 
-    # ==========================
-    # Metrics
-    # ==========================
-
     c1, c2, c3 = st.columns(3)
 
     with c1:
@@ -189,9 +169,7 @@ if st.button("🚀 Predict", use_container_width=True):
 
     st.divider()
 
-    # ==========================
-    # AI Explanation
-    # ==========================
+   
 
     st.subheader("📊 Why this Prediction?")
 
@@ -216,9 +194,6 @@ if st.button("🚀 Predict", use_container_width=True):
 
     st.divider()
 
-    # ==========================
-    # Recommendation
-    # ==========================
 
     st.subheader("💡 Recommended Action")
 
@@ -264,9 +239,6 @@ if st.button("🚀 Predict", use_container_width=True):
 
     st.divider()
 
-    # ==========================
-    # Probability Chart
-    # ==========================
 
     st.subheader("📈 Prediction Probability")
 
